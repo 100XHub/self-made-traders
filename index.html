@@ -3,26 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#050506">
+  <meta name="theme-color" content="#0c0c0e">
   <title>Self Made Traders — Founding spots sold out</title>
-  <meta name="description" content="Self Made Traders by 100XClub. Founding spots are sold out. Be the first to know when spots open.">
+  <meta name="description" content="Self Made Traders by 100XClub. Founding spots are sold out. Be the first to know when spots open, and first to hear about the next price.">
   <meta property="og:title" content="Self Made Traders — Founding spots sold out">
   <meta property="og:description" content="Be the first to know when spots open.">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/cover.jpg">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #050506;
-      --bg-card: #0a0c0b;
-      --green: #1f9468;
-      --green-deep: #0e6b4a;
-      --green-dim: rgba(31, 148, 104, 0.22);
-      --text: #f3efe6;
-      --muted: #b4b0a7;
-      --line: rgba(243, 239, 230, 0.12);
+      --bg: #0c0c0e;
+      --bg-card: #141416;
+      --gold: #f0b928;
+      --gold-deep: #d49a14;
+      --gold-dim: rgba(240, 185, 40, 0.18);
+      --text: #ffffff;
+      --muted: #c8c4b8;
+      --line: rgba(255, 255, 255, 0.12);
       --danger: #e07070;
+      --black: #0c0c0e;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -31,78 +34,153 @@
       min-height: 100%;
       background: var(--bg);
       color: var(--text);
-      font-family: "Inter Tight", system-ui, sans-serif;
+      font-family: Montserrat, system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
     body {
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 32px 20px calc(32px + env(safe-area-inset-bottom));
-      background:
-        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(14, 107, 74, 0.28), transparent 60%),
-        var(--bg);
+      padding-bottom: calc(40px + env(safe-area-inset-bottom));
     }
 
-    main {
+    .hero {
+      background: var(--bg);
+      padding-bottom: 44px;
+    }
+
+    .hero-cover {
+      display: block;
       width: 100%;
-      max-width: 420px;
+      height: auto;
+      vertical-align: middle;
+      background: #000;
+    }
+
+    .identity {
+      width: min(720px, calc(100% - 40px));
+      margin: -36px auto 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 1px rgba(240, 185, 40, 0.35);
+      display: block;
+      background: var(--gold);
     }
 
     .brand {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 36px;
-      text-align: center;
+      margin-top: 16px;
     }
 
     .brand-kicker {
       font-size: 11px;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--green);
-      font-weight: 600;
+      color: var(--gold);
+      font-weight: 700;
     }
 
     .brand-name {
-      font-size: 15px;
-      letter-spacing: 0.08em;
+      margin-top: 6px;
+      font-size: 14px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .brand-by {
+      margin-top: 4px;
+      font-size: 13px;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--muted);
       font-weight: 500;
     }
 
+    .wrap {
+      width: min(720px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
     h1 {
-      font-size: clamp(36px, 11vw, 56px);
+      font-size: clamp(36px, 11vw, 64px);
       line-height: 0.95;
       letter-spacing: -0.04em;
-      font-weight: 700;
-      text-align: center;
-      margin-bottom: 16px;
+      font-weight: 900;
+      margin: 28px 0 14px;
     }
 
     .sub {
-      text-align: center;
-      font-size: 17px;
+      font-size: 18px;
       line-height: 1.4;
       color: var(--muted);
       font-weight: 500;
-      margin-bottom: 32px;
+      margin-bottom: 22px;
     }
 
-    form, .thanks {
-      width: 100%;
+    .lede, .prose, .note, .disclaimer, li, summary, .faq-body {
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .lede, .prose, .note {
+      margin-bottom: 16px;
+    }
+
+    .lede strong, .prose strong, li strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    h2 {
+      font-size: clamp(22px, 6vw, 28px);
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      margin: 40px 0 14px;
+    }
+
+    .section-label {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .form-card {
+      margin: 28px 0 8px;
+      padding: 22px 18px 20px;
+      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid rgba(240, 185, 40, 0.28);
+      scroll-margin-top: 16px;
+    }
+
+    .form-card h2 {
+      margin: 0 0 8px;
+      font-size: 22px;
+    }
+
+    .form-card .hint {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+      margin-bottom: 18px;
     }
 
     label {
       display: block;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text);
       margin-bottom: 8px;
     }
@@ -121,7 +199,7 @@
       padding: 0 16px;
       border-radius: 12px;
       border: 1px solid var(--line);
-      background: var(--bg-card);
+      background: #0c0c0e;
       color: var(--text);
       font: inherit;
       font-size: 16px;
@@ -129,11 +207,11 @@
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    input::placeholder { color: #6f6d68; }
+    input::placeholder { color: #7a776f; }
 
     input:focus {
-      border-color: var(--green);
-      box-shadow: 0 0 0 3px var(--green-dim);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px var(--gold-dim);
     }
 
     .hp {
@@ -150,17 +228,17 @@
       margin-top: 8px;
       border: 0;
       border-radius: 12px;
-      background: var(--green);
-      color: var(--text);
+      background: var(--gold);
+      color: var(--black);
       font: inherit;
       font-size: 16px;
-      font-weight: 650;
+      font-weight: 800;
       letter-spacing: 0.01em;
       cursor: pointer;
       transition: background 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
     }
 
-    button[type="submit"]:hover { background: var(--green-deep); }
+    button[type="submit"]:hover { background: var(--gold-deep); }
     button[type="submit"]:active { transform: scale(0.99); }
     button[type="submit"]:disabled { opacity: 0.7; cursor: wait; }
 
@@ -177,25 +255,95 @@
     .thanks {
       display: none;
       text-align: center;
-      padding: 28px 8px 8px;
+      padding: 8px 4px 4px;
     }
 
     .thanks.show { display: block; }
 
     .thanks h2 {
-      font-size: 32px;
+      font-size: 28px;
       letter-spacing: -0.03em;
-      margin-bottom: 12px;
+      margin: 0 0 10px;
     }
 
     .thanks p {
       color: var(--muted);
-      font-size: 17px;
+      font-size: 16px;
       line-height: 1.4;
     }
 
+    .inside, .who {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin: 0 0 8px;
+    }
+
+    .inside li, .who li {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .price-box {
+      margin: 8px 0 16px;
+      padding: 18px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(240, 185, 40, 0.28);
+      background: linear-gradient(180deg, rgba(240, 185, 40, 0.08), rgba(20, 20, 22, 1));
+    }
+
+    .price-box p { margin-bottom: 12px; }
+    .price-box p:last-child { margin-bottom: 0; }
+
+    .faq {
+      border-top: 1px solid var(--line);
+      margin-top: 8px;
+    }
+
+    details {
+      border-bottom: 1px solid var(--line);
+      padding: 14px 0;
+    }
+
+    summary {
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: baseline;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::after {
+      content: "+";
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    details[open] summary::after { content: "–"; }
+
+    .faq-body {
+      margin-top: 10px;
+    }
+
+    .disclaimer {
+      margin-top: 36px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #9a968c;
+    }
+
     footer {
-      margin-top: 40px;
+      width: min(720px, calc(100% - 40px));
+      margin: 28px auto 0;
       text-align: center;
       font-size: 13px;
       color: #8c8a84;
@@ -206,55 +354,135 @@
       text-decoration: none;
     }
 
-    footer a:hover { color: var(--text); }
+    footer a:hover { color: var(--gold); }
+
+    @media (min-width: 800px) {
+      .identity, .wrap, footer { width: min(720px, calc(100% - 64px)); }
+      .icon { width: 88px; height: 88px; border-radius: 20px; }
+      .form-card { padding: 28px 28px 24px; }
+    }
   </style>
 </head>
 <body>
-  <main>
+  <div class="hero">
+    <img class="hero-cover" src="assets/cover.jpg" alt="From Gambler To Disciplined Trader In 90 Days. Live trading, daily analysis, trading courses.">
+  </div>
+
+  <div class="identity">
+    <img class="icon" src="assets/icon.png" width="72" height="72" alt="Self Made Traders">
     <div class="brand">
       <div class="brand-kicker">100XClub</div>
       <div class="brand-name">Self Made Traders</div>
+      <div class="brand-by">By Fefe Demeny</div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <h1>Founding spots sold out</h1>
+    <p class="sub">Be the first to know when spots open.</p>
+
+    <p class="lede">I'm Fefe. This is my community for traders who are done jumping between strategies and influencers. We build your rules, manage your emotions, and learn to trade with a plan.</p>
+    <p class="prose">This is education. Not a signals group, and not a get-rich-quick scheme. I show you how I trade — the reasoning, the wins, and the losses — so you can build a plan you actually follow.</p>
+
+    <div class="form-card" id="join">
+      <div id="page-form">
+        <h2>Get on the list</h2>
+        <p class="hint">You'll be first to hear when spots open, and first to hear about the next price.</p>
+
+        <form id="waitlist" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
+          </div>
+          <div class="field">
+            <label for="telegram">Telegram <span class="optional">(optional)</span></label>
+            <input id="telegram" name="telegram" type="text" autocomplete="off" placeholder="@username" spellcheck="false">
+          </div>
+          <div class="field">
+            <label for="x">X <span class="optional">(optional)</span></label>
+            <input id="x" name="x" type="text" autocomplete="off" placeholder="@username" spellcheck="false">
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="company">Company</label>
+            <input id="company" name="company" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <button type="submit" id="submit">Notify me</button>
+          <p class="error" id="error" role="alert">Something went wrong. Please try again.</p>
+        </form>
+      </div>
+
+      <div class="thanks" id="thanks">
+        <h2>You're on the list.</h2>
+        <p>We'll let you know when spots open.</p>
+      </div>
     </div>
 
-    <div id="page-form">
-      <h1>Founding spots sold out</h1>
-      <p class="sub">Be the first to know when spots open.</p>
+    <h2>What this is</h2>
+    <p class="prose">Self Made Traders is where you go from gambler to disciplined trader in 90 days — with practice and habits, not binge-watching. You learn next to me and other traders doing the same work.</p>
+    <p class="prose">I won't give you signals. I'll show you how I think, I'll teach you how to build your own rules, and I'll keep you honest about following them. We teach you how to fish, not give you fish.</p>
 
-      <form id="waitlist" novalidate>
-        <div class="field">
-          <label for="name">Name</label>
-          <input id="name" name="name" type="text" autocomplete="name" required>
-        </div>
-        <div class="field">
-          <label for="email">Email</label>
-          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
-        </div>
-        <div class="field">
-          <label for="telegram">Telegram <span class="optional">(optional)</span></label>
-          <input id="telegram" name="telegram" type="text" autocomplete="off" placeholder="@username" spellcheck="false">
-        </div>
-        <div class="field">
-          <label for="x">X <span class="optional">(optional)</span></label>
-          <input id="x" name="x" type="text" autocomplete="off" placeholder="@username" spellcheck="false">
-        </div>
-        <div class="hp" aria-hidden="true">
-          <label for="company">Company</label>
-          <input id="company" name="company" type="text" tabindex="-1" autocomplete="off">
-        </div>
-        <button type="submit" id="submit">Notify me</button>
-        <p class="error" id="error" role="alert">Something went wrong. Please try again.</p>
-      </form>
+    <h2>Who it's for</h2>
+    <ul class="who">
+      <li>You've tried trading and it's still not clicking, or you're new and you're ready to start properly.</li>
+      <li>You're willing to practice, including risk management — not just watch videos.</li>
+      <li>You want to trade alongside people with the same system and mindset, so you're not doing this alone.</li>
+    </ul>
+    <p class="note">If you just want someone to tell you what to buy, this isn't for you.</p>
+
+    <h2>What's inside</h2>
+    <ul class="inside">
+      <li><strong>Classroom.</strong> Start with Start Here, then the founding course: Trade Your Rules, Not Your Emotions.</li>
+      <li><strong>My trading journal.</strong> Real trades, with the reasoning, the result, and the lesson. Wins and losses.</li>
+      <li><strong>Weekly live trading</strong> with me, and a <strong>weekly live Q&amp;A</strong>.</li>
+      <li><strong>Market videos, Monday to Friday.</strong> Charts and trade ideas.</li>
+      <li><strong>Tools and templates,</strong> added as we grow.</li>
+      <li><strong>The community.</strong> Questions, plans, wins and losses. Never trade alone again.</li>
+    </ul>
+
+    <h2>The founding offer</h2>
+    <div class="price-box">
+      <p>The first 500 members joined at <strong>$500/year</strong> — the cheapest it will ever be. Those founding spots are sold out, and enrolment is paused.</p>
+      <p>Limited spots open again in <strong>Q1 2027 at $59/month</strong>.</p>
+      <p>Founding memberships are final and non-refundable. Only join when you're ready to commit.</p>
     </div>
 
-    <div class="thanks" id="thanks">
-      <h2>You're on the list.</h2>
-      <p>We'll let you know when spots open.</p>
+    <h2>What the waitlist gets you</h2>
+    <p class="prose">Join the list and you'll be first to know when spots open, and first to hear about the next price. That's it — a heads-up, before it goes out more widely.</p>
+
+    <h2>FAQ</h2>
+    <div class="faq">
+      <details>
+        <summary>Is this financial advice?</summary>
+        <p class="faq-body">No. This is education only, not financial advice. I show how I trade and how I think, so you can make your own decisions. Trading involves risk, and you can lose money.</p>
+      </details>
+      <details>
+        <summary>Is this a signals group?</summary>
+        <p class="faq-body">No. I won't tell you what to buy. I share the reasoning behind my own trades — including losses — and I help you build rules you can actually follow.</p>
+      </details>
+      <details>
+        <summary>When do spots open?</summary>
+        <p class="faq-body">Limited spots open again in Q1 2027 at $59/month. Waitlist members get first notice when that happens.</p>
+      </details>
+      <details>
+        <summary>What was the founding price?</summary>
+        <p class="faq-body">The first 500 members joined at $500/year. That founding offer is sold out. The next opening is $59/month.</p>
+      </details>
+      <details>
+        <summary>Do I need experience?</summary>
+        <p class="faq-body">No. Beginners are welcome if you're ready to practice. If you've already been trading and keep breaking your own plan, you're in the right place too.</p>
+      </details>
     </div>
 
-    <footer>
-      100XClub · <a href="https://t.me/Fefedemeny" rel="noopener noreferrer">Telegram</a>
-    </footer>
+    <p class="disclaimer">Education only. This is not financial advice. Trading involves risk, and you can lose money. Only trade with money you can afford to lose. Your decisions are yours.</p>
   </main>
+
+  <footer>
+    100XClub · <a href="https://t.me/real100xclub" rel="noopener noreferrer">Telegram</a>
+  </footer>
 
   <script>
     const ENDPOINT = "SUBMIT_ENDPOINT_PLACEHOLDER";
