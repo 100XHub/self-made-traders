@@ -47,12 +47,51 @@
       padding-bottom: 44px;
     }
 
+    .hero-banner {
+      position: relative;
+      overflow: hidden;
+      background: #000;
+      container-type: inline-size;
+    }
+
     .hero-cover {
       display: block;
       width: 100%;
       height: auto;
       vertical-align: middle;
       background: #000;
+    }
+
+    .sold-out-stamp {
+      position: absolute;
+      left: 2.5%;
+      bottom: 3%;
+      z-index: 2;
+      transform: rotate(-16deg);
+      transform-origin: left bottom;
+      pointer-events: none;
+      color: #ee1a1a;
+      font-weight: 900;
+      font-size: 2.15rem;
+      letter-spacing: 0.05em;
+      line-height: 0.9;
+      text-transform: uppercase;
+      white-space: nowrap;
+      border: 0.1em solid #ee1a1a;
+      padding: 0.1em 0.16em 0.06em;
+      border-radius: 0.06em;
+      background: rgba(90, 0, 0, 0.28);
+      text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.3);
+    }
+
+    @media (min-width: 700px) {
+      .sold-out-stamp {
+        left: 4%;
+        bottom: 7%;
+        font-size: 4.2rem;
+        transform: rotate(-18deg);
+      }
     }
 
     .identity {
@@ -258,7 +297,10 @@
 </head>
 <body>
   <div class="hero">
-    <img class="hero-cover" src="assets/cover.jpg" alt="From Gambler To Disciplined Trader In 90 Days. Live trading, daily analysis, trading courses.">
+    <div class="hero-banner">
+      <img class="hero-cover" src="assets/cover.jpg" alt="From Gambler To Disciplined Trader In 90 Days. Live trading, daily analysis, trading courses.">
+      <div class="sold-out-stamp" aria-hidden="true">SOLD OUT</div>
+    </div>
   </div>
 
   <div class="identity">
