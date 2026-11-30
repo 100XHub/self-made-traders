@@ -338,6 +338,8 @@
             <input id="x" name="x" type="text" autocomplete="off" placeholder="@username" spellcheck="false">
           </div>
           <div class="hp" aria-hidden="true">
+            <label for="website">Website</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
             <label for="company">Company</label>
             <input id="company" name="company" type="text" tabindex="-1" autocomplete="off">
           </div>
@@ -359,7 +361,7 @@
   </footer>
 
   <script>
-    const ENDPOINT = "SUBMIT_ENDPOINT_PLACEHOLDER";
+    const ENDPOINT = "https://script.google.com/macros/s/AKfycbwQb5D_Q_HWEC1klNUpP_nrD5ClZYFx9JYPEkkruOD8UnS-OIPiCHL3qCNRX7NbH-Gy/exec";
 
     const form = document.getElementById("waitlist");
     const submit = document.getElementById("submit");
@@ -375,7 +377,7 @@
       const email = form.email.value.trim();
       const telegram = form.telegram.value.trim();
       const x = form.x.value.trim();
-      const honeypot = form.company.value.trim();
+      const honeypot = form.website.value.trim() || form.company.value.trim();
 
       if (!name || !email) {
         errorEl.textContent = "Name and email are required.";
@@ -399,24 +401,14 @@
       submit.textContent = "Sending…";
 
       try {
-        const response = await fetch(ENDPOINT, {
+        // text/plain + no-cors: Apps Script can read e.postData.contents
+        // and the browser will not block on CORS. The response is opaque.
+        await fetch(ENDPOINT, {
           method: "POST",
-          mode: "cors",
+          mode: "no-cors",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({ name, email, telegram, x })
         });
-
-        let ok = response.ok;
-        if (response.ok) {
-          try {
-            const payload = await response.json();
-            if (payload && payload.ok === false) ok = false;
-          } catch (e) {
-            // Some endpoints return an empty body on success.
-          }
-        }
-
-        if (!ok) throw new Error("Request failed");
 
         pageForm.style.display = "none";
         thanks.classList.add("show");
