@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0c0c0e">
-  <title>Self Made Traders — Founding spots sold out</title>
-  <meta name="description" content="Self Made Traders by 100XClub. Founding spots are sold out. Be the first to know when spots open, and first to hear about the next price.">
-  <meta property="og:title" content="Self Made Traders — Founding spots sold out">
-  <meta property="og:description" content="Be the first to know when spots open.">
+  <title>Self Made Traders — Founding membership sold out</title>
+  <meta name="description" content="If you're seeing this page, the founding membership has sold out. We'll open the gates again in January or February. Fill this out to be the first to know.">
+  <meta property="og:title" content="Self Made Traders — Founding membership sold out">
+  <meta property="og:description" content="We'll open the gates again in January or February. Fill this out to be the first to know.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/cover.jpg">
   <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -39,7 +39,7 @@
     }
 
     body {
-      padding-bottom: calc(40px + env(safe-area-inset-bottom));
+      padding-bottom: calc(32px + env(safe-area-inset-bottom));
     }
 
     .hero {
@@ -56,7 +56,7 @@
     }
 
     .identity {
-      width: min(720px, calc(100% - 40px));
+      width: min(640px, calc(100% - 40px));
       margin: -36px auto 0;
       position: relative;
       z-index: 1;
@@ -72,9 +72,7 @@
       background: var(--gold);
     }
 
-    .brand {
-      margin-top: 16px;
-    }
+    .brand { margin-top: 16px; }
 
     .brand-kicker {
       font-size: 11px;
@@ -103,78 +101,39 @@
     }
 
     .wrap {
-      width: min(720px, calc(100% - 40px));
+      width: min(640px, calc(100% - 40px));
       margin: 0 auto;
     }
 
     h1 {
-      font-size: clamp(36px, 11vw, 64px);
-      line-height: 0.95;
-      letter-spacing: -0.04em;
+      font-size: clamp(28px, 8.4vw, 46px);
+      line-height: 1.05;
+      letter-spacing: -0.035em;
       font-weight: 900;
-      margin: 28px 0 14px;
+      margin: 28px 0 16px;
     }
 
     .sub {
-      font-size: 18px;
-      line-height: 1.4;
+      font-size: 17px;
+      line-height: 1.45;
       color: var(--muted);
       font-weight: 500;
-      margin-bottom: 22px;
-    }
-
-    .lede, .prose, .note, .disclaimer, li, summary, .faq-body {
-      font-size: 16px;
-      line-height: 1.55;
-      color: var(--muted);
-      font-weight: 400;
-    }
-
-    .lede, .prose, .note {
-      margin-bottom: 16px;
-    }
-
-    .lede strong, .prose strong, li strong {
-      color: var(--text);
-      font-weight: 700;
-    }
-
-    h2 {
-      font-size: clamp(22px, 6vw, 28px);
-      letter-spacing: -0.03em;
-      font-weight: 800;
-      margin: 40px 0 14px;
-    }
-
-    .section-label {
-      display: block;
-      font-size: 11px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gold);
-      font-weight: 700;
-      margin-bottom: 8px;
+      margin-bottom: 24px;
     }
 
     .form-card {
-      margin: 28px 0 8px;
+      margin: 0 0 8px;
       padding: 22px 18px 20px;
       border-radius: 16px;
       background: var(--bg-card);
       border: 1px solid rgba(240, 185, 40, 0.28);
-      scroll-margin-top: 16px;
     }
 
     .form-card h2 {
-      margin: 0 0 8px;
-      font-size: 22px;
-    }
-
-    .form-card .hint {
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.45;
-      margin-bottom: 18px;
+      margin: 0 0 18px;
+      font-size: 20px;
+      letter-spacing: -0.03em;
+      font-weight: 800;
     }
 
     label {
@@ -272,82 +231,16 @@
       line-height: 1.4;
     }
 
-    .inside, .who {
-      list-style: none;
-      display: grid;
-      gap: 10px;
-      margin: 0 0 8px;
-    }
-
-    .inside li, .who li {
-      background: var(--bg-card);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 14px 16px;
-    }
-
-    .price-box {
-      margin: 8px 0 16px;
-      padding: 18px 16px;
-      border-radius: 16px;
-      border: 1px solid rgba(240, 185, 40, 0.28);
-      background: linear-gradient(180deg, rgba(240, 185, 40, 0.08), rgba(20, 20, 22, 1));
-    }
-
-    .price-box p { margin-bottom: 12px; }
-    .price-box p:last-child { margin-bottom: 0; }
-
-    .faq {
-      border-top: 1px solid var(--line);
-      margin-top: 8px;
-    }
-
-    details {
-      border-bottom: 1px solid var(--line);
-      padding: 14px 0;
-    }
-
-    summary {
-      color: var(--text);
-      font-weight: 700;
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      align-items: baseline;
-    }
-
-    summary::-webkit-details-marker { display: none; }
-
-    summary::after {
-      content: "+";
-      color: var(--gold);
-      font-weight: 700;
-      font-size: 20px;
-      line-height: 1;
-    }
-
-    details[open] summary::after { content: "–"; }
-
-    .faq-body {
-      margin-top: 10px;
-    }
-
-    .disclaimer {
-      margin-top: 36px;
-      font-size: 13px;
-      line-height: 1.5;
-      color: #9a968c;
-    }
-
     footer {
-      width: min(720px, calc(100% - 40px));
+      width: min(640px, calc(100% - 40px));
       margin: 28px auto 0;
       text-align: center;
-      font-size: 13px;
+      font-size: 12px;
+      line-height: 1.5;
       color: #8c8a84;
     }
+
+    footer p { margin-bottom: 10px; }
 
     footer a {
       color: var(--muted);
@@ -357,7 +250,7 @@
     footer a:hover { color: var(--gold); }
 
     @media (min-width: 800px) {
-      .identity, .wrap, footer { width: min(720px, calc(100% - 64px)); }
+      .identity, .wrap, footer { width: min(640px, calc(100% - 64px)); }
       .icon { width: 88px; height: 88px; border-radius: 20px; }
       .form-card { padding: 28px 28px 24px; }
     }
@@ -378,16 +271,12 @@
   </div>
 
   <main class="wrap">
-    <h1>Founding spots sold out</h1>
-    <p class="sub">Be the first to know when spots open.</p>
-
-    <p class="lede">I'm Fefe. This is my community for traders who are done jumping between strategies and influencers. We build your rules, manage your emotions, and learn to trade with a plan.</p>
-    <p class="prose">This is education. Not a signals group, and not a get-rich-quick scheme. I show you how I trade — the reasoning, the wins, and the losses — so you can build a plan you actually follow.</p>
+    <h1>If you're seeing this page, the founding membership has sold out.</h1>
+    <p class="sub">We'll open the gates again in January or February, after gathering member feedback and finalizing the product.</p>
 
     <div class="form-card" id="join">
       <div id="page-form">
-        <h2>Get on the list</h2>
-        <p class="hint">You'll be first to hear when spots open, and first to hear about the next price.</p>
+        <h2>Fill this out to be the first to know</h2>
 
         <form id="waitlist" novalidate>
           <div class="field">
@@ -420,67 +309,10 @@
         <p>We'll let you know when spots open.</p>
       </div>
     </div>
-
-    <h2>What this is</h2>
-    <p class="prose">Self Made Traders is where you go from gambler to disciplined trader in 90 days — with practice and habits, not binge-watching. You learn next to me and other traders doing the same work.</p>
-    <p class="prose">I won't give you signals. I'll show you how I think, I'll teach you how to build your own rules, and I'll keep you honest about following them. We teach you how to fish, not give you fish.</p>
-
-    <h2>Who it's for</h2>
-    <ul class="who">
-      <li>You've tried trading and it's still not clicking, or you're new and you're ready to start properly.</li>
-      <li>You're willing to practice, including risk management — not just watch videos.</li>
-      <li>You want to trade alongside people with the same system and mindset, so you're not doing this alone.</li>
-    </ul>
-    <p class="note">If you just want someone to tell you what to buy, this isn't for you.</p>
-
-    <h2>What's inside</h2>
-    <ul class="inside">
-      <li><strong>Classroom.</strong> Start with Start Here, then the founding course: Trade Your Rules, Not Your Emotions.</li>
-      <li><strong>My trading journal.</strong> Real trades, with the reasoning, the result, and the lesson. Wins and losses.</li>
-      <li><strong>Weekly live trading</strong> with me, and a <strong>weekly live Q&amp;A</strong>.</li>
-      <li><strong>Market videos, Monday to Friday.</strong> Charts and trade ideas.</li>
-      <li><strong>Tools and templates,</strong> added as we grow.</li>
-      <li><strong>The community.</strong> Questions, plans, wins and losses. Never trade alone again.</li>
-    </ul>
-
-    <h2>The founding offer</h2>
-    <div class="price-box">
-      <p>The first 500 members joined at <strong>$500/year</strong> — the cheapest it will ever be. Those founding spots are sold out, and enrolment is paused.</p>
-      <p>Limited spots open again in <strong>Q1 2027 at $59/month</strong>.</p>
-      <p>Founding memberships are final and non-refundable. Only join when you're ready to commit.</p>
-    </div>
-
-    <h2>What the waitlist gets you</h2>
-    <p class="prose">Join the list and you'll be first to know when spots open, and first to hear about the next price. That's it — a heads-up, before it goes out more widely.</p>
-
-    <h2>FAQ</h2>
-    <div class="faq">
-      <details>
-        <summary>Is this financial advice?</summary>
-        <p class="faq-body">No. This is education only, not financial advice. I show how I trade and how I think, so you can make your own decisions. Trading involves risk, and you can lose money.</p>
-      </details>
-      <details>
-        <summary>Is this a signals group?</summary>
-        <p class="faq-body">No. I won't tell you what to buy. I share the reasoning behind my own trades — including losses — and I help you build rules you can actually follow.</p>
-      </details>
-      <details>
-        <summary>When do spots open?</summary>
-        <p class="faq-body">Limited spots open again in Q1 2027 at $59/month. Waitlist members get first notice when that happens.</p>
-      </details>
-      <details>
-        <summary>What was the founding price?</summary>
-        <p class="faq-body">The first 500 members joined at $500/year. That founding offer is sold out. The next opening is $59/month.</p>
-      </details>
-      <details>
-        <summary>Do I need experience?</summary>
-        <p class="faq-body">No. Beginners are welcome if you're ready to practice. If you've already been trading and keep breaking your own plan, you're in the right place too.</p>
-      </details>
-    </div>
-
-    <p class="disclaimer">Education only. This is not financial advice. Trading involves risk, and you can lose money. Only trade with money you can afford to lose. Your decisions are yours.</p>
   </main>
 
   <footer>
+    <p>Education only. This is not financial advice.</p>
     100XClub · <a href="https://t.me/real100xclub" rel="noopener noreferrer">Telegram</a>
   </footer>
 
