@@ -330,8 +330,8 @@
             <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
           </div>
           <div class="field">
-            <label for="telegram">Telegram <span class="optional">(optional)</span></label>
-            <input id="telegram" name="telegram" type="text" autocomplete="off" placeholder="@username" spellcheck="false">
+            <label for="telegram">Telegram</label>
+            <input id="telegram" name="telegram" type="text" autocomplete="off" placeholder="@username" spellcheck="false" required>
           </div>
           <div class="field">
             <label for="x">X <span class="optional">(optional)</span></label>
@@ -379,8 +379,8 @@
       const x = form.x.value.trim();
       const honeypot = form.website.value.trim() || form.company.value.trim();
 
-      if (!name || !email) {
-        errorEl.textContent = "Name and email are required.";
+      if (!name || !email || !telegram) {
+        errorEl.textContent = "Name, email and Telegram are required.";
         errorEl.classList.add("show");
         return;
       }
