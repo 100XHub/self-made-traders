@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0c0c0e">
   <title>Self Made Traders — Founding membership sold out</title>
-  <meta name="description" content="If you're seeing this page, the founding membership has sold out. We'll open the gates again in January or February. Fill this out to be the first to know.">
+  <meta name="description" content="If you're seeing this page, the founding membership has sold out. We'll open the gates again in Q1 2027. Fill this out to stay updated.">
   <meta property="og:title" content="Self Made Traders — Founding membership sold out">
-  <meta property="og:description" content="We'll open the gates again in January or February. Fill this out to be the first to know.">
+  <meta property="og:description" content="We'll open the gates again in Q1 2027. Fill this out to stay updated.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/cover.jpg">
   <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -108,26 +108,18 @@
       border: 3px solid var(--bg);
       box-shadow: 0 0 0 1px rgba(240, 185, 40, 0.35);
       display: block;
-      background: var(--gold);
+      background: #000;
+      object-fit: cover;
     }
 
     .brand { margin-top: 16px; }
 
-    .brand-kicker {
-      font-size: 11px;
-      letter-spacing: 0.22em;
+    .brand-name {
+      font-size: 14px;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--gold);
       font-weight: 700;
-    }
-
-    .brand-name {
-      margin-top: 6px;
-      font-size: 14px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      font-weight: 600;
     }
 
     .brand-by {
@@ -240,6 +232,15 @@
     button[type="submit"]:active { transform: scale(0.99); }
     button[type="submit"]:disabled { opacity: 0.7; cursor: wait; }
 
+    .form-disclaimer {
+      margin-top: 12px;
+      font-size: 11px;
+      line-height: 1.45;
+      color: #8c8a84;
+      font-weight: 400;
+      text-align: center;
+    }
+
     .error {
       display: none;
       margin-top: 14px;
@@ -306,7 +307,6 @@
   <div class="identity">
     <img class="icon" src="assets/icon.png" width="72" height="72" alt="Self Made Traders">
     <div class="brand">
-      <div class="brand-kicker">100XClub</div>
       <div class="brand-name">Self Made Traders</div>
       <div class="brand-by">By Fefe Demeny</div>
     </div>
@@ -314,11 +314,11 @@
 
   <main class="wrap">
     <h1>If you're seeing this page, the founding membership has sold out.</h1>
-    <p class="sub">We'll open the gates again in January or February, after gathering member feedback and finalizing the product.</p>
+    <p class="sub">We'll open the gates again in Q1 2027, after gathering member feedback and finalizing the product.</p>
 
     <div class="form-card" id="join">
       <div id="page-form">
-        <h2>Fill this out to be the first to know</h2>
+        <h2>Fill this out to stay updated</h2>
 
         <form id="waitlist" novalidate>
           <div class="field">
@@ -342,6 +342,7 @@
             <input id="company" name="company" type="text" tabindex="-1" autocomplete="off">
           </div>
           <button type="submit" id="submit">Notify me</button>
+          <p class="form-disclaimer">By submitting this form, you agree to receive updates and promotional emails from Fefe Demeny. You can unsubscribe anytime.</p>
           <p class="error" id="error" role="alert">Something went wrong. Please try again.</p>
         </form>
       </div>
@@ -354,8 +355,7 @@
   </main>
 
   <footer>
-    <p>Education only. This is not financial advice.</p>
-    100XClub · <a href="https://t.me/real100xclub" rel="noopener noreferrer">Telegram</a>
+    <a href="https://t.me/real100xclub" rel="noopener noreferrer">Telegram</a>
   </footer>
 
   <script>
