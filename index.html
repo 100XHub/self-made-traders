@@ -289,6 +289,90 @@
 
     footer a:hover { color: var(--gold); }
 
+
+    /* ---- Praise section (mockup) ---- */
+    .praise {
+      --praise-pad: 12px;
+      margin-top: 52px;
+      padding-top: 44px;
+      border-top: 1px solid var(--line);
+    }
+
+    .praise-inner {
+      width: min(1160px, calc(100% - 2 * var(--praise-pad)));
+      margin: 0 auto;
+    }
+
+    .praise-head {
+      width: min(640px, calc(100% - 16px));
+      margin: 0 auto 22px;
+      text-align: center;
+    }
+
+    .praise-kicker {
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .praise h2 {
+      font-size: clamp(26px, 7vw, 38px);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      font-weight: 900;
+    }
+
+    .praise-grid { display: flex; flex-direction: column; gap: 14px; }
+    .praise-col { display: contents; }
+
+    /* Mobile reading order: Tony, Jodeen, Marc, Yared, Louis, Jure */
+    .o1 { order: 1; } .o2 { order: 2; } .o3 { order: 3; }
+    .o4 { order: 4; } .o5 { order: 5; } .o6 { order: 6; }
+
+    .praise-card {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: #222;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .praise-card img { display: block; width: 100%; height: auto; }
+
+    .praise-cta { margin-top: 30px; text-align: center; }
+
+    .praise-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 54px;
+      padding: 0 34px;
+      border-radius: 12px;
+      background: var(--gold);
+      color: var(--black);
+      font-size: 16px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .praise-btn:hover { background: var(--gold-deep); }
+
+    @media (min-width: 800px) {
+      .praise { margin-top: 72px; padding-top: 60px; }
+      .praise-head { margin-bottom: 34px; }
+      .praise-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+        align-items: start;
+      }
+      .praise-col { display: flex; flex-direction: column; gap: 22px; }
+      .praise-cta { margin-top: 26px; }
+    }
+
     @media (min-width: 800px) {
       .identity, .wrap, footer { width: min(640px, calc(100% - 64px)); }
       .icon { width: 88px; height: 88px; border-radius: 20px; }
@@ -358,6 +442,42 @@
       </div>
     </div>
   </main>
+
+  <section class="praise" id="praise" aria-labelledby="praise-title">
+    <div class="praise-inner">
+      <div class="praise-head">
+        <p class="praise-kicker">Founding members</p>
+        <h2 id="praise-title">What founding members say</h2>
+      </div>
+      <div class="praise-grid">
+        <div class="praise-col">
+          <figure class="praise-card o1">
+            <img src="assets/praise/appreciation-02-tony-glazebrook-909a2f.png" width="768" height="448" alt="Skool post by founding member Tony: “Thank you For Keeping Me Honest”">
+          </figure>
+          <figure class="praise-card o4">
+            <img src="assets/praise/appreciation-08-yared-melketsadik-2f738c.png" width="704" height="216" alt="Skool comment by founding member Yared thanking Fefe for creating the community">
+          </figure>
+          <figure class="praise-card o5">
+            <img src="assets/praise/appreciation-07-louis-kimball-e43a00.png" width="768" height="192" alt="Skool post by founding member Louis: “this community is a game changer”">
+          </figure>
+        </div>
+        <div class="praise-col">
+          <figure class="praise-card o2">
+            <img src="assets/praise/appreciation-01-jodeen-a-c6a706.png" width="704" height="296" alt="Skool comment by founding member Jodeen A. thanking Fefe and the community">
+          </figure>
+          <figure class="praise-card o3">
+            <img src="assets/praise/appreciation-10-marc-sax-246a1c.png" width="704" height="264" alt="Skool comment by founding member Marc: “that's why we are so proud to be founding members!”">
+          </figure>
+          <figure class="praise-card o6">
+            <img src="assets/praise/appreciation-06-jure-b-d2f151.png" width="704" height="232" alt="Skool comment by founding member Jure B. on why he joined">
+          </figure>
+        </div>
+      </div>
+      <div class="praise-cta">
+        <a class="praise-btn" href="#join">Join the waitlist</a>
+      </div>
+    </div>
+  </section>
 
   <footer>
     <a href="https://t.me/real100xclub" rel="noopener noreferrer">Telegram</a>
