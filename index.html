@@ -378,6 +378,40 @@
       .icon { width: 88px; height: 88px; border-radius: 20px; }
       .form-card { padding: 28px 28px 24px; }
     }
+
+    /* ---- Desktop: praise column to the right of the form (1024px+) ---- */
+    @media (min-width: 1024px) {
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 640px) minmax(0, 640px);
+        column-gap: clamp(32px, 4vw, 56px);
+        justify-content: center;
+        align-items: start;
+        width: min(1336px, calc(100% - 48px));
+        margin: 0 auto;
+      }
+      .layout .identity,
+      .layout .wrap { width: 100%; margin-left: 0; margin-right: 0; }
+
+      .layout > .praise {
+        margin-top: 0;
+        padding-top: 0;
+        border-top: 0;
+      }
+      .layout > .praise .praise-inner { width: 100%; }
+      .layout > .praise .praise-head {
+        width: 100%;
+        margin: 0 0 24px;
+        text-align: left;
+      }
+      .layout > .praise .praise-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .layout > .praise .praise-col { display: contents; }
+      .layout > .praise .praise-cta { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -391,6 +425,8 @@
     </div>
   </div>
 
+  <div class="layout">
+  <div class="layout-left">
   <div class="identity">
     <img class="icon" src="assets/icon.png" width="72" height="72" alt="Self Made Traders">
     <div class="brand">
@@ -400,7 +436,7 @@
   </div>
 
   <main class="wrap">
-    <h1>If you're seeing this page, the founding membership has sold out.</h1>
+    <h1>If you're seeing this page, the founding membership has sold&nbsp;out.</h1>
     <p class="sub">We'll open the gates again in Q1 2027, after gathering member feedback and finalizing the product.</p>
 
     <div class="form-card" id="join">
@@ -443,6 +479,8 @@
     </div>
   </main>
 
+  </div>
+
   <section class="praise" id="praise" aria-labelledby="praise-title">
     <div class="praise-inner">
       <div class="praise-head">
@@ -478,6 +516,8 @@
       </div>
     </div>
   </section>
+
+  </div>
 
   <footer>
     <a href="https://t.me/real100xclub" rel="noopener noreferrer">Telegram</a>
